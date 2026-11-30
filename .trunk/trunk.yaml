@@ -25,7 +25,7 @@ lint:
     - ruff@0.17.6
     - trufflehog-git@3.100.1
     - actionlint@1.7.12
-    - checkov@3.4.11
+    - checkov@3.4.12
     - git-diff-check
     - markdownlint@0.50.1
     - prettier@3.10.1
