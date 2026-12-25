@@ -1,0 +1,10 @@
+schemaVersion: 1
+
+scripts:
+  setup: ./scripts/orca-vm/setup.sh
+
+environmentRecipes:
+  - id: local-ssh
+    name: Local Mac (SSH)
+    create: ./scripts/orca-vm/local-ssh-create.sh
+    destroy: none

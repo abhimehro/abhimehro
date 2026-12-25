@@ -10,4 +10,7 @@ __pycache__/
 *.bak-*
 *.orig
 *.rej
+
+# Orca per-workspace environment state (local machine paths)
+scripts/orca-vm/*-state.json
 *~
