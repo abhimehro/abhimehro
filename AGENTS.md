@@ -112,5 +112,54 @@ Vim: Finished.
 - Auto-cd to  when launched from  or 
 -  recommended in IDE automation env to avoid 1Password GUI prompts
 
-Details: 
+Details:
 
+<!-- gitnexus:start -->
+## GitNexus — Code Intelligence
+
+This project is indexed by GitNexus as **abhimehro** (258 symbols, 430 relationships, 23 execution flows).
+
+> Index stale? Run `node .gitnexus/run.cjs analyze --index-only`. No runner? `npx`, `bunx`, or `pnpm dlx`: `bunx gitnexus@latest analyze` (#1939).
+> Check staleness.status and branch/lastCommit when present. Re-index only if behind or diverged.
+> MCP `<repo>`: match the intended repo via active server `list_repos` (local absolute path; Hub `owner/repo@branch` or ID). Local MCP/CLI only: scope and merge-base examples. Hub `detect_changes({changed_files: ["src/file.ts"], repo: "<repo>"})` uses listed files, not a Git diff.
+
+### Always Do
+
+- **MUST run impact before code/config/test edits.** Use `impact({target: "symbolName", direction: "upstream", repo: "<repo>"})` or `node .gitnexus/run.cjs impact "symbolName" --direction upstream --repo .`; report callers/processes/risk. Never substitute grep for graph analysis. Docs-only exempt.
+- **MUST analyze changes before commit.** Run `detect_changes({scope: "all", repo: "<repo>"})` or `node .gitnexus/run.cjs detect-changes --scope all --repo .`. `partial: true` or `truncated: true` means incomplete; rerun even if zero. For regression review, fetch target branch "main" from its remote; compute its merge base with the reviewed HEAD and pass that SHA to `detect_changes({scope: "compare", base_ref: "<merge-base SHA>", repo: "<repo>"})` or `node .gitnexus/run.cjs detect-changes --scope compare --base-ref "<merge-base SHA>" --repo .`.
+- MUST warn on HIGH/CRITICAL `risk` pre-edit; never use `riskSharedAxes` to waive a HIGH/CRITICAL `risk` warning. MCP File omits axes; Graph-RAG expands File.
+- **MUST treat `risk: UNKNOWN` as unresolved, not as low.** The index may miss plain-object property access, dynamic dispatch, or cross-language calls. Read `impact`'s `riskNote` and confirm with text search before edits/deletes; zero alone is inconclusive.
+- **MUST use `query({search_query: "concept", repo: "<repo>"})` for concepts/flows, `context({name: "symbolName", repo: "<repo>"})` for a named symbol, or `impact` for blast radius, on read-only callers, dependencies, imports, or execution flow.** Graph first; text search only for empty/`UNKNOWN`/literals.
+- `explain({target: "fileOrSymbol", repo: "<repo>"})` shows taint (source→sink; needs `analyze --pdg`).
+
+### Never Do
+
+- NEVER edit code/config/tests without MCP/CLI impact.
+- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis, and never read `UNKNOWN` as an all-clear: verify it by other means.
+- NEVER rename symbols with find-and-replace — use `rename` with `dry_run: true`, review semantic spans and coverage, then apply with `dry_run: false` and its `plan_token`.
+- NEVER commit before MCP/CLI graph change analysis.
+
+### Resources
+
+| Resource | Use for |
+| --- | --- |
+| `gitnexus://repo/abhimehro/context` | Overview and index freshness |
+| `gitnexus://repo/abhimehro/clusters` | All functional areas |
+| `gitnexus://repo/abhimehro/processes` | All execution flows |
+| `gitnexus://repo/abhimehro/process/{processName}` | Step-by-step execution trace |
+| `gitnexus://repo/abhimehro/schema` | Graph schema for Cypher |
+
+`gitnexus://repos`, `gitnexus://setup`, `gitnexus://repo/abhimehro/cluster/{clusterName}`, and group `contracts`/`status` URIs: see `gitnexus-guide`.
+
+### CLI
+
+| Task | Read this skill file |
+| --- | --- |
+| Understand architecture / "How does X work?" | `.claude/skills/gitnexus-exploring/SKILL.md` |
+| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus-impact-analysis/SKILL.md` |
+| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus-debugging/SKILL.md` |
+| Rename / extract / split / refactor | `.claude/skills/gitnexus-refactoring/SKILL.md` |
+| Tools, resources, schema reference | `.claude/skills/gitnexus-guide/SKILL.md` |
+| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus-cli/SKILL.md` |
+
+<!-- gitnexus:end -->
